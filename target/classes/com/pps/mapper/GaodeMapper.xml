@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pps.mapper.GaodeMapper">
+
+    <insert id="insert">
+        insert into gd_weather
+        values (null, #{type}, #{lives.province}, #{lives.city}, #{lives.adcode}, #{lives.weather},
+                #{lives.temperature}, #{lives.winddrection}, #{lives.windpower}, #{lives.humidity},
+                #{lives.reporttime_local})
+    </insert>
+</mapper>

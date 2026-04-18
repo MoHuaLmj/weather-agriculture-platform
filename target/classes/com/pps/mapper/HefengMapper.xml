@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pps.mapper.HefengMapper">
+
+    <insert id="insert">
+        INSERT INTO hf_weather
+        VALUES
+        <foreach collection="result.daily" item="day" separator="," open="(" close=")">
+            null, #{day.type},#{day.fxDate}, #{day.sunrise}, #{day.sunset}, #{day.moonrise},
+            #{day.moonset}, #{day.moonPhase}, #{day.moonPhaseIcon},#{day.tempMax},
+            #{day.tempMin}, #{day.iconDay}, #{day.textDay}, #{day.iconNight}, #{day.textNight},
+            #{day.wind360Day}, #{day.windDirDay}, #{day.windScaleDay}, #{day.windSpeedDay},
+            #{day.wind360Night}, #{day.windDirNight}, #{day.windScaleNight}, #{day.windSpeedNight},
+            #{day.humidity}, #{day.precip}, #{day.pressure}, #{day.vis}, #{day.cloud}, #{day.uvIndex}, #{day.location}
+        </foreach>
+    </insert>
+    <delete id="delete">
+        delete from hf_weather where
+        adcode = #{result.daily[0].regionCode} and
+        fx_date in <foreach collection="result.daily" item="day" separator="," open="(" close=")">#{day.fxDate}</foreach>
+    </delete>
+</mapper>

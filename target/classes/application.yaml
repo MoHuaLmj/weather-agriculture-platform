@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: weather-agriculture-platform
+
+#  mysql配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 111111
+    url: jdbc:mysql://localhost:3306/wathagri?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+
+# redis集群配置
+  data:
+    redis:
+      cluster:
+        nodes:
+          - 127.0.0.1:7001
+          - 127.0.0.1:7002
+          - 127.0.0.1:7003
+          - 127.0.0.1:8001
+          - 127.0.0.1:8002
+          - 127.0.0.1:8003
+      lettuce:
+        pool:
+          min-idle: 0
+          max-idle: 8
+          max-active: 8
+          enabled: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: true
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+#aliyun:
+#  oss:
+#    endpoint: https://oss-cn-hangzhou.aliyuncs.com
+#    bucketName: javaweb-ai-pps
+#    region: cn-hangzhou
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      gdProvider:
+        sliding-window-size: 10
+        # 滑动窗口类型：COUNT_BASED (基于次数) 或 TIME_BASED (基于时间)
+        sliding-window-type: COUNT_BASED
+        # 失败率阈值：如果最近 10 次调用中，失败比例超过 50%，则打开熔断器
+        failure-rate-threshold: 50
+        # 慢调用阈值：如果响应时间超过 2 秒，视为慢调用
+        slow-call-duration-threshold: 2s
+        # 慢调用比例阈值：如果慢调用比例超过 80%，也触发熔断
+        slow-call-rate-threshold: 80
+        # 等待时长：熔断器打开后，等待 60 秒进入“半开”状态，尝试放行一次请求
+        wait-duration-in-open-state: 60s
+        # 半开状态允许通过的请求数
+        permitted-number-of-calls-in-half-open-state: 5
+        # 自动从注册中心移除实例的时间 (可选)
+        automatic-transition-from-open-to-half-open-enabled: true
+      hfProvider:
+        sliding-window-size: 10
+        # 滑动窗口类型：COUNT_BASED (基于次数) 或 TIME_BASED (基于时间)
+        sliding-window-type: COUNT_BASED
+        # 失败率阈值：如果最近 10 次调用中，失败比例超过 50%，则打开熔断器
+        failure-rate-threshold: 50
+        # 慢调用阈值：如果响应时间超过 2 秒，视为慢调用
+        slow-call-duration-threshold: 2s
+        # 慢调用比例阈值：如果慢调用比例超过 80%，也触发熔断
+        slow-call-rate-threshold: 80
+        # 等待时长：熔断器打开后，等待 60 秒进入“半开”状态，尝试放行一次请求
+        wait-duration-in-open-state: 60s
+        # 半开状态允许通过的请求数
+        permitted-number-of-calls-in-half-open-state: 5
+        # 自动从注册中心移除实例的时间 (可选)
+        automatic-transition-from-open-to-half-open-enabled: true
+
+  retry:
+    instances:
+      clazzServiceImpl:
+        max-attempts: 3 # 最多重试 3 次
+        wait-duration: 500ms # 每次重试间隔 500ms
+        retry-exceptions:
+          - java.io.IOException
+          - org.springframework.web.client.ResourceAccessException
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics, circuitbreakers
+  endpoint:
+    health:
+      show-details: always
